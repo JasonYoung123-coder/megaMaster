@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>megaMaster：让不同公司的 AI 接力干活</title>
+<meta name="description" content="一个窗口管住 Claude Code、Codex、WorkBuddy、豆包。一键把任务交给另一个 AI，背景不丢、规矩不破，交回来只说新变化。免费下载，Windows 可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='4' fill='%23d97757'/%3E%3Crect x='17' y='2' width='13' height='13' rx='4' fill='%2310a37f'/%3E%3Crect x='2' y='17' width='13' height='13' rx='4' fill='%232f6bff'/%3E%3Crect x='17' y='17' width='13' height='13' rx='4' fill='%237a5cff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0b0b0d; --ink2:#121216; --line:#24242b; --text:#ecebe6; --muted:#9a998f; --faint:#5f5e58;
+  --claude:#d97757; --codex:#10a37f; --wb:#2f6bff; --doubao:#7a5cff; --gold:#f3c969;
+  --sans:"HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* 颗粒质感 + 远处的跑道灯光 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.33;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- 导航 ---------- */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--ink) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo i{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:22px;height:22px}
+.logo i b{border-radius:3px}
+.logo i b:nth-child(1){background:var(--claude)}.logo i b:nth-child(2){background:var(--codex)}.logo i b:nth-child(3){background:var(--wb)}.logo i b:nth-child(4){background:var(--doubao)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--text)}
+.star{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:.2s}
+.star:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;padding:92px 0 40px;overflow:hidden}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-size:clamp(40px,6.6vw,84px);line-height:1.06;font-weight:900;letter-spacing:-.035em;margin:22px 0 26px;max-width:11.5em}
+h1 .hl{background:linear-gradient(100deg,var(--claude) 0%,var(--gold) 35%,var(--codex) 62%,var(--wb) 82%,var(--doubao) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.lede{font-size:clamp(17px,1.7vw,20px);color:var(--muted);max-width:36em}
+.lede b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:var(--text);color:var(--ink);box-shadow:0 10px 40px -10px rgba(243,201,105,.55)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -12px rgba(243,201,105,.8)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn small{font-weight:500;opacity:.6;font-family:var(--mono);font-size:12px}
+.meta{margin-top:18px;font-size:13px;color:var(--faint)}
+
+/* 接力赛道 */
+.track{position:relative;margin-top:64px;aspect-ratio:1160/300;width:100%}
+.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.track .lane{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round}
+.track .lit{fill:none;stroke:url(#g);stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes draw{0%{stroke-dashoffset:1400}70%,100%{stroke-dashoffset:0}}
+
+.runner{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.runner .chip{padding:9px 16px;border-radius:12px;font-weight:700;font-size:15px;color:#fff;background:var(--c);box-shadow:0 12px 40px -12px var(--c),inset 0 1px 0 rgba(255,255,255,.25);white-space:nowrap}
+.runner .say{font-size:12.5px;color:var(--muted);background:var(--ink2);border:1px solid var(--line);padding:5px 10px;border-radius:9px;white-space:nowrap}
+.runner .say b{color:var(--codex);font-weight:600}
+.runner.r1{left:3.4%;top:73.3%;--c:var(--claude)}.runner.r2{left:36.2%;top:26.7%;--c:var(--codex)}
+.runner.r3{left:69%;top:66.7%;--c:var(--wb)}.runner.r4{left:96.6%;top:23.3%;--c:var(--doubao)}
+.runner{animation:pop 7s infinite}
+.runner.r1{transform:translate(-18%,-50%);align-items:flex-start}.runner.r4{transform:translate(-82%,-50%);align-items:flex-end}
+.r1{animation-delay:0s}.r2{animation-delay:1.5s}.r3{animation-delay:3s}.r4{animation-delay:4.4s}
+@keyframes pop{0%,100%{filter:none}4%{filter:brightness(1.35) drop-shadow(0 0 18px var(--c))}12%{filter:none}}
+
+/* ---------- 跑马灯 ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;margin-top:30px;background:var(--ink2)}
+.marquee div{display:flex;gap:56px;padding:18px 0;width:max-content;animation:slide 32s linear infinite;font-weight:700;font-size:15px;color:var(--muted)}
+.marquee span::before{content:"✦";color:var(--gold);margin-right:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- 标题 ---------- */
+section{position:relative;padding:110px 0 0}
+.sec-k{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin:14px 0 16px;max-width:20em;text-wrap:balance}
+.sec-sub{color:var(--muted);font-size:17px;max-width:38em}
+
+/* ---------- 功能便当格 ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:52px}
+.card{position:relative;grid-column:span 2;background:linear-gradient(180deg,#141418,#0f0f12);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c,var(--gold)) 60%,var(--line))}
+.card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:280px;height:280px;border-radius:50%;background:var(--c,var(--gold));filter:blur(80px);opacity:.10;transition:opacity .35s}
+.card:hover::after{opacity:.22}
+.card.w3{grid-column:span 3}.card.w4{grid-column:span 4}
+.card .ic{font-size:26px;line-height:1;margin-bottom:18px}
+.card h3{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card p b{color:var(--text);font-weight:600}
+/* 卡片里的小演示 */
+.demo{margin-top:22px;background:#0a0a0c;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.input{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.input .at{color:var(--codex);font-weight:700}
+.input .caret{width:2px;height:18px;background:var(--text);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.input .send{margin-left:auto;background:var(--text);color:var(--ink);border-radius:8px;padding:4px 12px;font-weight:700;font-size:13px}
+.pick{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pick span{font-size:12.5px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.pick span.on{border-color:var(--codex);color:var(--codex);background:color-mix(in srgb,var(--codex) 10%,transparent)}
+.ack{display:flex;flex-direction:column;gap:8px}
+.ack .row{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:var(--muted);opacity:0;transform:translateX(-6px);animation:in .5s forwards}
+.ack .row code{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:6px;background:#1b1b21;color:var(--text)}
+.ack .row:nth-child(1){animation-delay:.2s}.ack .row:nth-child(2){animation-delay:.5s}.ack .row:nth-child(3){animation-delay:.8s}.ack .row:nth-child(4){animation-delay:1.1s}
+@keyframes in{to{opacity:1;transform:none}}
+.badge-ok{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#7ee2b8;background:rgba(16,163,127,.12);border:1px solid rgba(16,163,127,.4)}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.bar{display:grid;grid-template-columns:64px 1fr 72px;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:var(--c)}
+.bar b{font-family:var(--mono);color:var(--text);font-weight:600;text-align:right}
+.agents{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.agents span{padding:6px 12px;border-radius:10px;font-weight:700;font-size:13px;color:#fff}
+.search{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.search .q{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:9px 12px;border-radius:10px;background:#0a0a0c;border:1px solid var(--line);color:var(--muted)}
+.search .hit{font-size:13px;color:var(--muted);padding-left:12px;border-left:2px solid var(--c)}
+.search .hit mark{background:none;color:var(--gold)}
+
+/* ---------- 三步 ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.step{padding:34px 30px 38px;position:relative;background:var(--ink2)}
+.step+.step{border-left:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:54px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px var(--faint)}
+.step h3{font-size:20px;margin:18px 0 8px;font-weight:800}
+.step p{color:var(--muted);font-size:15px}
+.step:hover .n{-webkit-text-stroke:1px var(--gold);color:rgba(243,201,105,.08)}
+
+/* ---------- 数字 ---------- */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.num{padding:28px;border-radius:20px;border:1px solid var(--line)}
+.num b{display:block;font-size:clamp(38px,4.6vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.num span{display:block;margin-top:12px;color:var(--muted);font-size:14.5px}
+.num:nth-child(1) b{color:var(--claude)}.num:nth-child(2) b{color:var(--codex)}.num:nth-child(3) b{color:var(--wb)}.num:nth-child(4) b{color:var(--doubao)}
+
+/* ---------- 下载 ---------- */
+.dl{margin:110px 0 0;padding:64px;border-radius:32px;position:relative;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(217,119,87,.18),transparent 45%),radial-gradient(120% 140% at 100% 100%,rgba(122,92,255,.2),transparent 50%),var(--ink2)}
+.dl h2{max-width:none}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.pkg{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:18px;background:rgba(11,11,13,.7);border:1px solid var(--line);transition:.25s}
+.pkg:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pkg .t{font-weight:800;font-size:19px}
+.pkg .d{color:var(--muted);font-size:14px}
+.pkg .f{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:6px}
+.pkg .go{margin-top:12px;font-weight:700;color:var(--gold)}
+.dl .note{margin-top:22px;font-size:13px;color:var(--faint)}
+.starbig{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:28px;padding:22px 26px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--gold) 50%,var(--line))}
+.starbig p{color:var(--muted)}
+.starbig p b{color:var(--text)}
+
+footer{margin-top:90px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+
+/* 进场 */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr}.card,.card.w3,.card.w4{grid-column:auto}
+  .steps,.nums,.dl-grid{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}
+  .nums{grid-template-columns:1fr 1fr}
+  .runner .say{display:none}.runner .chip{font-size:11.5px;padding:5px 8px;border-radius:8px}.hero{padding-top:56px}.runner .chip{font-size:13px;padding:7px 11px}
+  .dl{padding:34px 24px}.starbig{flex-direction:column;align-items:flex-start}
+  nav .links a:not(.star){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.track .lit{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="glow" style="width:520px;height:520px;background:var(--claude);top:-160px;left:-160px"></div>
+<div class="glow" style="width:600px;height:600px;background:var(--doubao);top:120px;right:-260px;opacity:.22"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><i><b></b><b></b><b></b><b></b></i>megaMaster</a>
+    <div class="links">
+      <a href="#features">神奇功能</a>
+      <a href="#how">怎么接力</a>
+      <a href="#download">下载</a>
+      <a class="star" href="https://github.com/JasonYoung123-coder/megaMaster" target="_blank" rel="noopener">★ 在 GitHub 点星</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">免费下载 · Windows · v0.1.0</span>
+    <h1>让不同公司的 AI，<br><span class="hl">像接力赛一样</span>合作。</h1>
+    <p class="lede">Claude Code 写到一半额度见底？想让 Codex 接着补测试、豆包帮忙润色？<b>点一下「交给…」</b>，任务连同来龙去脉一起交出去。<b>背景不丢、规矩不破</b>，交回来时只说新变化。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.1.0/megaMaster-Setup-0.1.0.exe">⬇ 下载 Windows 版 <small>126 MB</small></a>
+      <a class="btn ghost" href="https://github.com/JasonYoung123-coder/megaMaster" target="_blank" rel="noopener">★ 在 GitHub 点个星</a>
+    </div>
+    <p class="meta">Windows 10 / 11 · 64 位 · 免安装便携版也有 · 数据只存在你自己的电脑上</p>
+
+    <div class="track" aria-hidden="true">
+      <svg viewBox="0 0 1160 300">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d97757"/><stop offset=".38" stop-color="#10a37f"/><stop offset=".7" stop-color="#2f6bff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+        <path class="lane" d="M 40 220 C 220 220, 260 60, 420 80 S 640 250, 800 200 S 1020 40, 1120 70"/>
+        <path class="lit" id="lane" d="M 40 220 C 220 220, 260 60, 420 80 S 640 250, 800 200 S 1020 40, 1120 70"/>
+        <filter id="bloom" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+        <g>
+          <circle r="22" fill="#f3c969" opacity=".55" filter="url(#bloom)"/>
+          <circle r="8" fill="#f3c969"/>
+          <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="spline" keySplines=".6 0 .3 1;0 0 1 1"><mpath href="#lane"/></animateMotion>
+        </g>
+      </svg>
+      <div class="runner r1"><span class="chip">Claude Code</span><span class="say">写好了主体功能</span></div>
+      <div class="runner r2"><span class="chip">Codex</span><span class="say"><b>✓ 已确认 54 条</b> · 接着补测试</span></div>
+      <div class="runner r3"><span class="chip">WorkBuddy</span><span class="say">整理文档</span></div>
+      <div class="runner r4"><span class="chip">豆包</span><span class="say">润色文案</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>一个窗口管住所有 AI</span><span>@codex 一句话就交出去</span><span>交接前先逐条确认</span><span>交回只说新变化</span><span>所有聊天记录一起搜</span><span>每日积分自动领</span><span>密钥手机号自动打码</span><span>数据只在你的电脑上</span>
+  <span>一个窗口管住所有 AI</span><span>@codex 一句话就交出去</span><span>交接前先逐条确认</span><span>交回只说新变化</span><span>所有聊天记录一起搜</span><span>每日积分自动领</span><span>密钥手机号自动打码</span><span>数据只在你的电脑上</span>
+</div></div>
+
+<section id="features">
+  <div class="wrap">
+    <span class="sec-k reveal">神奇功能</span>
+    <h2 class="reveal">把好几家 AI，变成一支会配合的团队。</h2>
+    <p class="sec-sub reveal">每家 AI 各有所长，也各有额度。megaMaster 让它们轮流上场，谁也不用从头再来。</p>
+
+    <div class="bento">
+      <div class="card w4 reveal" style="--c:var(--codex)">
+        <div class="ic">🏃</div>
+        <h3>一键接力，一句话交出去</h3>
+        <p>在对话里点「交给…」，或者直接打 <b>@codex 接着把测试补完</b>。目标、做到哪、定下来的规矩、改过的文件，<b>自动整理好一起交过去</b>，新的 AI 接手就能干活。</p>
+        <div class="demo">
+          <div class="input"><span class="at">@codex</span><span>接着把测试补完</span><span class="caret"></span><span class="send">交出去</span></div>
+          <div class="pick"><span>Claude Code</span><span class="on">Codex</span><span>WorkBuddy</span><span>豆包</span></div>
+        </div>
+      </div>
+
+      <div class="card w2 reveal" style="--c:var(--gold)">
+        <div class="ic">✅</div>
+        <h3>接手前先签字画押</h3>
+        <p>定好的决策、不能碰的红线、已经否掉的方案都有编号。新 AI 第一句先确认会遵守哪些，<b>漏了一条都能看出来</b>，一键提醒它补上。</p>
+        <div class="demo ack">
+          <div class="row"><code>D1</code>数据用 JSON 存</div>
+          <div class="row"><code>C1</code>只用标准库</div>
+          <div class="row"><code>R1</code>不要用数据库</div>
+          <div class="row"><span class="badge-ok">✓ 已确认 54 条</span></div>
+        </div>
+      </div>
+
+      <div class="card w3 reveal" style="--c:var(--wb)">
+        <div class="ic">↩️</div>
+        <h3>交回来，只说新变化</h3>
+        <p>把活交回原来的 AI 时，不再从头讲一遍，只告诉它<b>你走之后发生了什么</b>。省时间，也省额度。</p>
+        <div class="bars">
+          <div class="bar" style="--c:var(--faint);--w:100%"><span>以前</span><i></i><b>整份重讲</b></div>
+          <div class="bar" style="--c:var(--wb);--w:14%"><span>现在</span><i></i><b>~860 字</b></div>
+        </div>
+      </div>
+
+      <div class="card w3 reveal" style="--c:var(--claude)">
+        <div class="ic">🧾</div>
+        <h3>改了什么，一清二楚</h3>
+        <p>每次交接都会自动记下代码到底改了哪些地方，<b>不靠 AI 自己转述</b>。接手的 AI 和你，都能看到真实的改动，不会被一句「我已经改好了」糊弄过去。</p>
+      </div>
+
+      <div class="card w2 reveal" style="--c:var(--doubao)">
+        <div class="ic">🪟</div>
+        <h3>一个窗口，管住所有 AI</h3>
+        <p>本机各家 AI 的历史对话<b>自动收进来</b>，点开就能接着聊；在外面用过的新对话，也会实时同步进来。</p>
+        <div class="agents"><span style="background:var(--claude)">Claude Code</span><span style="background:var(--codex)">Codex</span><span style="background:var(--wb)">WorkBuddy</span><span style="background:var(--doubao)">豆包</span></div>
+      </div>
+
+      <div class="card w2 reveal" style="--c:var(--gold)">
+        <div class="ic">🔎</div>
+        <h3>所有聊天记录，一起搜</h3>
+        <p>上周跟哪个 AI 聊过那个方案？输入几个字，<b>跨所有 AI 一起找</b>；记不清原话，按意思也能搜到。</p>
+        <div class="search">
+          <div class="q">⌕ 数据库为什么不用</div>
+          <div class="hit" style="--c:var(--claude)">Claude：…第一版个人工具<mark>不需要数据库</mark>…</div>
+          <div class="hit" style="--c:var(--codex)">Codex：…单文件 JSON 已够用…</div>
+        </div>
+      </div>
+
+      <div class="card w2 reveal" style="--c:var(--codex)">
+        <div class="ic">🎁</div>
+        <h3>每日积分，自动领</h3>
+        <p>WorkBuddy、豆包的每日签到积分，<b>megaMaster 每天替你领</b>。你只管用，额度自己会涨。</p>
+      </div>
+
+      <div class="card w2 reveal" style="--c:var(--wb)">
+        <div class="ic">🛡️</div>
+        <h3>隐私守得住</h3>
+        <p>所有记录<b>只存在你自己的电脑上</b>，还会加密。交给别家 AI 之前，密钥、口令、手机号、身份证号<b>自动打码</b>。</p>
+      </div>
+
+      <div class="card w3 reveal" style="--c:var(--claude)">
+        <div class="ic">🧪</div>
+        <h3>让 AI 在「试验田」里动手</h3>
+        <p>担心 AI 把项目改乱？让它在<b>独立的副本</b>里干活，看过改动、满意了再一键合并回来，主目录纹丝不动。</p>
+      </div>
+
+      <div class="card w3 reveal" style="--c:var(--doubao)">
+        <div class="ic">🔌</div>
+        <h3>不在 megaMaster 里也能接上</h3>
+        <p>就算你直接打开 Claude Code、Codex，它们也能<b>读到这项任务的背景和清单</b>。豆包没开？用到时 megaMaster 会自己把它打开。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="sec-k reveal">怎么接力</span>
+    <h2 class="reveal">三步，换一个 AI 接着干。</h2>
+    <div class="steps reveal">
+      <div class="step"><div class="n">01</div><h3>照常和 AI 干活</h3><p>在 megaMaster 里和任意一家 AI 聊天、写代码，或者打开以前的对话接着聊。</p></div>
+      <div class="step"><div class="n">02</div><h3>点「交给…」</h3><p>选下一位 AI，写一句接下来要做什么。交接内容自动整理好，你还能先预览、改两笔。</p></div>
+      <div class="step"><div class="n">03</div><h3>新 AI 确认后开工</h3><p>它先说清会遵守哪几条，再接着干。做完了，一键交回给原来的 AI。</p></div>
+    </div>
+
+    <div class="nums">
+      <div class="num reveal"><b>~70%</b><span>交接内容更精简，把空间留给真正的工作</span></div>
+      <div class="num reveal"><b>4 家</b><span>Claude Code、Codex、WorkBuddy、豆包已打通</span></div>
+      <div class="num reveal"><b>100%</b><span>交接要遵守的每一条，都能核对有没有确认</span></div>
+      <div class="num reveal"><b>0</b><span>条记录上传到 megaMaster 的服务器，因为根本没有服务器</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="dl reveal" id="download">
+    <span class="sec-k">下载</span>
+    <h2>现在就让你的 AI 们组队。</h2>
+    <p class="sec-sub">免费下载，Windows 10 / 11（64 位）可用。</p>
+    <div class="dl-grid">
+      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.1.0/megaMaster-Setup-0.1.0.exe">
+        <span class="t">安装版</span><span class="d">双击安装，不需要管理员权限。推荐大多数人用。</span>
+        <span class="f">megaMaster-Setup-0.1.0.exe · 126 MB</span><span class="go">⬇ 下载安装版</span>
+      </a>
+      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.1.0/megaMaster-0.1.0-win-x64-portable.zip">
+        <span class="t">便携版</span><span class="d">解压即用，放 U 盘里也能带走。</span>
+        <span class="f">megaMaster-0.1.0-win-x64-portable.zip · 163 MB</span><span class="go">⬇ 下载便携版</span>
+      </a>
+    </div>
+    <p class="note">首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。所有版本见 <a href="https://github.com/JasonYoung123-coder/megaMaster/releases" style="text-decoration:underline">Releases</a>。</p>
+    <div class="starbig">
+      <p><b>觉得好用？</b>在 GitHub 点个 ⭐，让更多人知道 megaMaster，也给我们继续做下去的动力。</p>
+      <a class="btn primary" href="https://github.com/JasonYoung123-coder/megaMaster" target="_blank" rel="noopener">★ 去点星</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>megaMaster · 让不同公司的 AI 接力干活</span>
+    <span>Claude Code、Codex、WorkBuddy、豆包分别是各自公司的产品，megaMaster 与它们没有隶属关系。</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+</script>
+</body>
+</html>

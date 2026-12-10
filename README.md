@@ -1,1 +1,90 @@
+<div align="center">
+
 # megaMaster
+
+### 让不同公司的 AI，像接力赛一样合作。
+
+一个窗口管住 **Claude Code、Codex、WorkBuddy、豆包**。<br>
+一键把任务交给另一个 AI：背景不丢、规矩不破，交回来时只说新变化。
+
+[![下载](https://img.shields.io/github/v/release/JasonYoung123-coder/megaMaster?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge&color=f3c969&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases/latest)
+[![下载次数](https://img.shields.io/github/downloads/JasonYoung123-coder/megaMaster/total?label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&style=for-the-badge&color=10a37f&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases)
+[![Stars](https://img.shields.io/github/stars/JasonYoung123-coder/megaMaster?label=%E7%82%B9%E6%98%9F&style=for-the-badge&color=7a5cff&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/stargazers)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-2f6bff?style=for-the-badge&labelColor=0b0b0d)
+
+<img src="docs/assets/relay.svg" alt="Claude Code、Codex、WorkBuddy、豆包轮流接力" width="100%">
+
+**[⬇ 下载 Windows 版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest)** &nbsp;·&nbsp; **[✨ 看功能介绍页](https://jasonyoung123-coder.github.io/megaMaster/)** &nbsp;·&nbsp; **[★ 点个星](https://github.com/JasonYoung123-coder/megaMaster/stargazers)**
+
+</div>
+
+---
+
+## 你是不是也遇到过？
+
+- Claude Code 写到一半，**额度用完了**，换个 AI 又得把前因后果从头讲一遍。
+- 新的 AI 接手后，**把之前定好的规矩全忘了**，又走回了早就否掉的老路。
+- 上周跟哪个 AI 聊过那个方案？**翻遍好几个软件也找不到**。
+
+**megaMaster 就是为此而生的。**
+
+## ✨ 神奇功能
+
+### 🏃 一键接力，一句话交出去
+在对话里点「交给…」，或者直接打 `@codex 接着把测试补完`。目标、做到哪、定下来的规矩、改过的文件，**自动整理好一起交过去**，新的 AI 接手就能干活。
+
+### ✅ 接手前先「签字画押」
+定好的决策、不能碰的红线、已经否掉的方案都有编号。新 AI 第一句先确认会遵守哪些，**漏了一条都能看出来**，一键提醒它补上。
+
+### ↩️ 交回来，只说新变化
+把活交回原来的 AI 时，不再从头讲一遍，只告诉它**你走之后发生了什么**。省时间，也省额度。
+
+### 🧾 改了什么，一清二楚
+每次交接都会自动记下代码到底改了哪些地方，**不靠 AI 自己转述**。不会被一句「我已经改好了」糊弄过去。
+
+### 🪟 一个窗口，管住所有 AI
+本机各家 AI 的历史对话**自动收进来**，点开就能接着聊；在外面用过的新对话，也会实时同步进来。
+
+### 🔎 所有聊天记录，一起搜
+输入几个字，**跨所有 AI 一起找**；记不清原话，按意思也能搜到。
+
+### 🎁 每日积分，自动领
+WorkBuddy、豆包的每日签到积分，**megaMaster 每天替你领**。
+
+### 🧪 让 AI 在「试验田」里动手
+让 AI 在**独立的副本**里改代码，看过改动、满意了再一键合并回来，主目录纹丝不动。
+
+### 🔌 不在 megaMaster 里也能接上
+直接打开 Claude Code、Codex，它们也能**读到这项任务的背景和清单**。豆包没开？用到时 megaMaster 会自己把它打开。
+
+### 🛡️ 隐私守得住
+所有记录**只存在你自己的电脑上**，还会加密。交给别家 AI 之前，密钥、口令、手机号、身份证号**自动打码**。
+
+## 🚀 三步上手
+
+| | |
+|---|---|
+| **1. 照常和 AI 干活** | 在 megaMaster 里和任意一家 AI 聊天、写代码，或打开以前的对话接着聊。 |
+| **2. 点「交给…」** | 选下一位 AI，写一句接下来要做什么。交接内容自动整理好，还能先预览、改两笔。 |
+| **3. 新 AI 确认后开工** | 它先说清会遵守哪几条，再接着干。做完了，一键交回给原来的 AI。 |
+
+## ⬇ 下载
+
+| 版本 | 说明 |
+|---|---|
+| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.1.0.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
+| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.1.0-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。 |
+
+支持 Windows 10 / 11（64 位）。首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
+
+想用哪家 AI，电脑上装好对应的软件就行（Claude Code、Codex、WorkBuddy、豆包桌面版），megaMaster 会自动找到它们。
+
+## ⭐ 觉得好用？
+
+**点个星**，让更多人知道 megaMaster，也给我们继续做下去的动力。
+
+[![Star History](https://api.star-history.com/svg?repos=JasonYoung123-coder/megaMaster&type=Date&theme=dark)](https://star-history.com/#JasonYoung123-coder/megaMaster&Date)
+
+---
+
+<sub>Claude Code、Codex、WorkBuddy、豆包分别是各自公司的产品，megaMaster 与它们没有隶属关系。</sub>
