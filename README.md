@@ -7,7 +7,7 @@
 一个窗口管住 **Claude Code、Codex、Codely、WorkBuddy、豆包**。<br>
 一键把任务交给另一个 AI：背景不丢、规矩不破，交回来时只说新变化。
 
-🆕 **v0.2.1**：Codely（Tuanjie Cowork）的每日积分也能自动领了。v0.2.0 起已支持 Codely 的交接、接回和历史对话导入。
+🆕 **v0.2.2**：对话列表可以按项目分组，切换对话不再读条。v0.2.1 起 Codely 的每日积分也能自动领。
 
 [![下载](https://img.shields.io/github/v/release/JasonYoung123-coder/megaMaster?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge&color=f3c969&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases/latest)
 [![下载次数](https://img.shields.io/github/downloads/JasonYoung123-coder/megaMaster/total?label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&style=for-the-badge&color=10a37f&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases)
@@ -45,7 +45,7 @@
 每次交接都会自动记下代码到底改了哪些地方，**不靠 AI 自己转述**。不会被一句「我已经改好了」糊弄过去。
 
 ### 🪟 一个窗口，管住所有 AI
-本机各家 AI 的历史对话**自动收进来**，点开就能接着聊；在外面用过的新对话，也会实时同步进来。
+本机各家 AI 的历史对话**自动收进来**，点开就能接着聊，还能**按项目分组**；在外面用过的新对话，也会实时同步进来。
 
 ### 🔎 所有聊天记录，一起搜
 输入几个字，**跨所有 AI 一起找**；记不清原话，按意思也能搜到。
@@ -74,8 +74,8 @@ WorkBuddy、豆包、Codely 的每日签到积分，**megaMaster 每天替你领
 
 | 版本 | 说明 |
 |---|---|
-| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.1.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
-| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.1-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。 |
+| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.2.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
+| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.2-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。 |
 
 支持 Windows 10 / 11（64 位）。首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 
