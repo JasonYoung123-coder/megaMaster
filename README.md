@@ -7,7 +7,9 @@
 一个窗口管住 **Claude Code、Codex、Codely、WorkBuddy、豆包**。<br>
 一键把任务交给另一个 AI：背景不丢、规矩不破，交回来时只说新变化。
 
-🆕 **v0.2.7**：新增 **MEGA 模式**，一键把对话窗口变成弹幕射击游戏：工具调用是敌机、思考是弹幕、回答是一颗颗射出去的字，一轮结束还有 STAGE CLEAR 结算和评级
+🆕 **v0.2.8**：便携版也能在应用里一键更新了：后台下载、校验，自动替换并重启，对话和设置原样保留。
+
+**v0.2.7**：新增 **MEGA 模式**，一键把对话窗口变成弹幕射击游戏：工具调用是敌机、思考是弹幕、回答是一颗颗射出去的字，一轮结束还有 STAGE CLEAR 结算和评级
 
 [![下载](https://img.shields.io/github/v/release/JasonYoung123-coder/megaMaster?label=%E4%B8%8B%E8%BD%BD&style=for-the-badge&color=f3c969&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases/latest)
 [![下载次数](https://img.shields.io/github/downloads/JasonYoung123-coder/megaMaster/total?label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&style=for-the-badge&color=10a37f&labelColor=0b0b0d)](https://github.com/JasonYoung123-coder/megaMaster/releases)
@@ -74,8 +76,8 @@ WorkBuddy、豆包、Codely 的每日签到积分，**megaMaster 每天替你领
 
 | 版本 | 说明 |
 |---|---|
-| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.7.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
-| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.7-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。 |
+| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.8.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
+| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.8-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。以后可以在应用里一键更新。 |
 
 支持 Windows 10 / 11（64 位）。首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 
