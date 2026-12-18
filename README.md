@@ -7,7 +7,9 @@
 一个窗口管住 **Claude Code、Codex、Codely、WorkBuddy、豆包**。<br>
 一键把任务交给另一个 AI：背景不丢、规矩不破，交回来时只说新变化。
 
-🆕 **v0.2.11**：新增**语音输入**：按住热键说话，豆包流式识别，边说边出字；**桌面操作**预览：设置执行前要不要问你，审批小窗只认你亲手点的「允许」。
+🆕 **v0.2.12**：新增**多 Agent 协作**：一个主 AI 拆分任务，几个 AI 在各自的副本里同时干，审查后合并，方案和合并都要你点头；**额度用完自动换人**接着做；改动可以**逐行写意见**发回去返工。
+
+**v0.2.11**：新增**语音输入**：按住热键说话，豆包流式识别，边说边出字；**桌面操作**预览：设置执行前要不要问你，审批小窗只认你亲手点的「允许」。
 
 **v0.2.10**：**MEGA 模式**有音效了：击落敌机、连击、警报、过关都有声音；舞台上一键静音。
 
@@ -82,8 +84,8 @@ WorkBuddy、豆包、Codely 的每日签到积分，**megaMaster 每天替你领
 
 | 版本 | 说明 |
 |---|---|
-| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.11.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
-| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.11-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。以后可以在应用里一键更新。 |
+| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.12.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
+| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.12-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。以后可以在应用里一键更新。 |
 
 支持 Windows 10 / 11（64 位）。首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 

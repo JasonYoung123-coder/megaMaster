@@ -90,7 +90,9 @@ h2{font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:-.03em;line-hei
 .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c,var(--gold)) 60%,var(--line))}
 .card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:280px;height:280px;border-radius:50%;background:var(--c,var(--gold));filter:blur(80px);opacity:.10;transition:opacity .35s}
 .card:hover::after{opacity:.22}
-.card.w3{grid-column:span 3}.card.w4{grid-column:span 4}
+.card.w3{grid-column:span 3}.card.w4{grid-column:span 4}.card.w6{grid-column:span 6}
+.orch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.orch .t{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5}.orch .t b{display:block;color:var(--text)}.orch .t small{color:var(--muted)}.orch .t .hot{color:var(--gold)}
+.rv{margin-top:14px;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.rv div{padding:3px 10px}.rv .add{background:rgba(16,163,127,.12)}.rv .note{font-family:var(--sans);border-left:3px solid var(--gold);background:rgba(243,201,105,.08);padding:6px 10px}
 .card .ic{font-size:26px;line-height:1;margin-bottom:18px}
 .card h3{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
@@ -163,7 +165,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .reveal.on{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .bento{grid-template-columns:1fr}.card,.card.w3,.card.w4{grid-column:auto}
+  .bento{grid-template-columns:1fr}.card,.card.w3,.card.w4,.card.w6{grid-column:auto}.orch{grid-template-columns:1fr}
   .steps,.nums,.dl-grid{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}
   .nums{grid-template-columns:1fr 1fr}
   .runner .say{display:none}.runner .chip{font-size:11.5px;padding:5px 8px;border-radius:8px}.hero{padding-top:56px}.runner .chip{font-size:13px;padding:7px 11px}
@@ -191,11 +193,11 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 
 <header class="hero">
   <div class="wrap">
-    <span class="kicker">免费下载 · Windows · v0.2.11 <em class="new">语音输入 · 桌面操作预览</em></span>
+    <span class="kicker">免费下载 · Windows · v0.2.12 <em class="new">多 Agent 协作 · 额度用完自动换人</em></span>
     <h1>让不同公司的 AI，<br><span class="hl">像接力赛一样</span>合作。</h1>
     <p class="lede">Claude Code 写到一半额度见底？想让 Codex 接着补测试、Codely 再审一遍、豆包帮忙润色？<b>点一下「交给…」</b>，任务连同来龙去脉一起交出去。<b>背景不丢、规矩不破</b>，交回来时只说新变化。</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.11/megaMaster-Setup-0.2.11.exe">⬇ 下载 Windows 版 <small>128 MB</small></a>
+      <a class="btn primary" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.12/megaMaster-Setup-0.2.12.exe">⬇ 下载 Windows 版 <small>128 MB</small></a>
       <a class="btn ghost" href="https://github.com/JasonYoung123-coder/megaMaster" target="_blank" rel="noopener">★ 在 GitHub 点个星</a>
     </div>
     <p class="meta">Windows 10 / 11 · 64 位 · 免安装便携版也有 · 数据只存在你自己的电脑上</p>
@@ -255,6 +257,17 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
         </div>
       </div>
 
+      <div class="card w6 reveal" style="--c:var(--gold)">
+        <div class="ic">🧑‍🤝‍🧑</div>
+        <h3>多 Agent 协作：一个带队，几个同时干</h3>
+        <p>把一项工作交给一个主 AI：它先拆成几个子任务，<b>你点头后</b>分给 Codex、Claude Code、Codely 等<b>同时开工</b>，每个都在自己的副本里改，互不干扰。做完它来审查，不满意就打回去返工；最后先试合并、确认没冲突，<b>再由你批准</b>合进主分支。子 AI 要动文件、跑命令，照样先问你，主 AI 不能替你批准。</p>
+        <div class="orch">
+          <div class="t" style="--c:var(--codex)"><b>S1 · CSV 导出</b><small>Codex · ✓ 完成，改了 1 个文件</small></div>
+          <div class="t" style="--c:var(--codex)"><b>S2 · Excel 导出</b><small class="hot">Codely 额度用完 → Codex 接着做</small></div>
+          <div class="t" style="--c:var(--claude)"><b>S3 · 命令行和测试</b><small>等 S1、S2 做完，从它们的改动开始</small></div>
+        </div>
+      </div>
+
       <div class="card w3 reveal" style="--c:var(--wb)">
         <div class="ic">↩️</div>
         <h3>交回来，只说新变化</h3>
@@ -295,19 +308,32 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
         <p>WorkBuddy、豆包、Codely 的每日签到积分，<b>megaMaster 每天替你领</b>。你只管用，额度自己会涨。</p>
       </div>
 
+      <div class="card w3 reveal" style="--c:var(--codely)">
+        <div class="ic">⛽</div>
+        <h3>额度用完，自动换人</h3>
+        <p>AI 回了一句「到上限了」？megaMaster 认得出来，<b>一键或自动交给下一家</b>，带上进展和你最后的要求，从停下的地方接着做。首页还能看到 Claude Code、Codex 各自<b>用了多少、几点恢复</b>。</p>
+      </div>
+
+      <div class="card w3 reveal" style="--c:var(--claude)">
+        <div class="ic">✍️</div>
+        <h3>逐行写意见，发回去改</h3>
+        <p>像审代码一样看 AI 的改动，<b>在某几行上写意见</b>，攒好了一次发回给它，或者交给另一家去改。</p>
+        <div class="rv"><div class="add">+ return rows.map(r =&gt; r.join(","))</div><div class="note">第 2 行：值里有逗号要加引号转义</div></div>
+      </div>
+
       <div class="card w2 reveal" style="--c:var(--wb)">
         <div class="ic">🛡️</div>
         <h3>隐私守得住</h3>
         <p>所有记录<b>只存在你自己的电脑上</b>，还会加密。交给别家 AI 之前，密钥、口令、手机号、身份证号<b>自动打码</b>。</p>
       </div>
 
-      <div class="card w3 reveal" style="--c:var(--claude)">
+      <div class="card w2 reveal" style="--c:var(--claude)">
         <div class="ic">🧪</div>
         <h3>让 AI 在「试验田」里动手</h3>
         <p>担心 AI 把项目改乱？让它在<b>独立的副本</b>里干活，看过改动、满意了再一键合并回来，主目录纹丝不动。</p>
       </div>
 
-      <div class="card w3 reveal" style="--c:var(--doubao)">
+      <div class="card w2 reveal" style="--c:var(--doubao)">
         <div class="ic">🔌</div>
         <h3>不在 megaMaster 里也能接上</h3>
         <p>就算你直接打开 Claude Code、Codex、Codely，它们也能<b>读到这项任务的背景和清单</b>。豆包没开？用到时 megaMaster 会自己把它打开。</p>
@@ -341,13 +367,13 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
     <h2>现在就让你的 AI 们组队。</h2>
     <p class="sec-sub">免费下载，Windows 10 / 11（64 位）可用。</p>
     <div class="dl-grid">
-      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.11/megaMaster-Setup-0.2.11.exe">
+      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.12/megaMaster-Setup-0.2.12.exe">
         <span class="t">安装版</span><span class="d">双击安装，不需要管理员权限。推荐大多数人用。</span>
-        <span class="f">megaMaster-Setup-0.2.11.exe · 128 MB</span><span class="go">⬇ 下载安装版</span>
+        <span class="f">megaMaster-Setup-0.2.12.exe · 128 MB</span><span class="go">⬇ 下载安装版</span>
       </a>
-      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.11/megaMaster-0.2.11-win-x64-portable.zip">
+      <a class="pkg" href="https://github.com/JasonYoung123-coder/megaMaster/releases/download/v0.2.12/megaMaster-0.2.12-win-x64-portable.zip">
         <span class="t">便携版</span><span class="d">解压即用，放 U 盘里也能带走，以后可以在应用里一键更新。</span>
-        <span class="f">megaMaster-0.2.11-win-x64-portable.zip · 166 MB</span><span class="go">⬇ 下载便携版</span>
+        <span class="f">megaMaster-0.2.12-win-x64-portable.zip · 167 MB</span><span class="go">⬇ 下载便携版</span>
       </a>
     </div>
     <p class="note">首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。所有版本见 <a href="https://github.com/JasonYoung123-coder/megaMaster/releases" style="text-decoration:underline">Releases</a>。</p>
