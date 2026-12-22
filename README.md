@@ -7,7 +7,9 @@
 一个窗口管住 **Claude Code、Codex、Codely、WorkBuddy、豆包**。<br>
 一键把任务交给另一个 AI：背景不丢、规矩不破，交回来时只说新变化。
 
-🆕 **v0.2.13**：接入其他 AI 的令牌失效时会**主动提醒**，点一下就能**全部重新接入**。
+🆕 **v0.2.18**：**按住说话，直接操作电脑**：在任何程序里说「打开记事本，写一行今天的日期」就去做，能打开开始菜单里的程序，还能在画图里画画；要紧的步骤先问你（预览，默认关闭）。
+
+**v0.2.13**：接入其他 AI 的令牌失效时会**主动提醒**，点一下就能**全部重新接入**。
 
 **v0.2.12**：新增**多 Agent 协作**：一个主 AI 拆分任务，几个 AI 在各自的副本里同时干，审查后合并，方案和合并都要你点头；**额度用完自动换人**接着做；改动可以**逐行写意见**发回去返工。
 
@@ -71,6 +73,9 @@ WorkBuddy、豆包、Codely 的每日签到积分，**megaMaster 每天替你领
 ### 🔌 不在 megaMaster 里也能接上
 直接打开 Claude Code、Codex、Codely，它们也能**读到这项任务的背景和清单**。豆包没开？用到时 megaMaster 会自己把它打开。
 
+### 🎙️ 按住说话，电脑替你动手（预览）
+在任何程序里按住热键说一句话，它就**自己打开程序、点击、打字**，付款、删除这类操作**一定先让你亲手确认**。默认关闭；开启后，执行任务时会把屏幕截图发给你选的模型服务。由开源的 [Rusky](https://github.com/JasonYoung123-coder/Rusky) 负责执行。
+
 ### 🛡️ 隐私守得住
 所有记录**只存在你自己的电脑上**，还会加密。交给别家 AI 之前，密钥、口令、手机号、身份证号**自动打码**。
 
@@ -86,8 +91,8 @@ WorkBuddy、豆包、Codely 的每日签到积分，**megaMaster 每天替你领
 
 | 版本 | 说明 |
 |---|---|
-| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.13.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
-| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.13-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。以后可以在应用里一键更新。 |
+| **[安装版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-Setup-0.2.18.exe)** | 双击安装，不需要管理员权限。推荐大多数人用。 |
+| **[便携版](https://github.com/JasonYoung123-coder/megaMaster/releases/latest/download/megaMaster-0.2.18-win-x64-portable.zip)** | 解压即用，放 U 盘里也能带走。以后可以在应用里一键更新。 |
 
 支持 Windows 10 / 11（64 位）。首次运行时 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 
